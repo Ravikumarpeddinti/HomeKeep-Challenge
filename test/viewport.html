@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>HomeKeep · 375px layout check</title>
+<style>
+  body { margin: 10px; font: 16px/1.5 system-ui; background: #e3ebe4; color: #173328; display: flex; flex-wrap: wrap; justify-content: center; gap: 26px; }
+  iframe { border: 0; height: min(667px, calc(100vh - 24px)); box-shadow: 0 0 0 1px #476257; }
+  aside { max-width: 310px; }
+  h1 { font-size: 1.3rem; }
+  output { white-space: pre-line; }
+</style>
+<iframe title="HomeKeep at 375 pixels" width="375" height="667" src="/"></iframe>
+<aside>
+  <h1>HomeKeep layout check</h1>
+  <p>The live app at 375 CSS pixels. This view shares the current browser inventory.</p>
+  <output></output>
+</aside>
+<script>
+  const frame = document.querySelector('iframe');
+  const output = document.querySelector('output');
+  function measure() {
+    const doc = frame.contentDocument;
+    const root = doc.documentElement;
+    const dialog = doc.querySelector('dialog[open]');
+    const focus = doc.activeElement;
+    const clipped = [...doc.querySelectorAll('.item-card, .task-row, .task-copy, .dialog-card, .topbar, .summary')]
+      .filter(el => el.clientWidth && el.scrollWidth > el.clientWidth);
+    const report = [
+      'Viewport ' + frame.contentWindow.innerWidth + ' × ' + frame.contentWindow.innerHeight,
+      'Page overflow ' + (root.scrollWidth - root.clientWidth) + ' px',
+      'Overflowing cards, rows or forms ' + clipped.length,
+      dialog ? 'Dialog overflow ' + (dialog.scrollWidth - dialog.clientWidth) + ' px' : 'No dialog open',
+      'Focus ' + (focus?.name || focus?.id || focus?.tagName || 'none'),
+      'Focus outline ' + (focus ? frame.contentWindow.getComputedStyle(focus).outlineWidth : 'unknown')
+    ].join('\n');
+    if (output.textContent !== report) output.textContent = report;
+  }
+  frame.addEventListener('load', () => {
+    measure();
+    const doc = frame.contentDocument;
+    doc.addEventListener('focusin', measure);
+    new MutationObserver(measure).observe(doc.body, { childList: true, subtree: true, attributes: true });
+    new ResizeObserver(measure).observe(doc.documentElement);
+  });
+</script>
+</html>
