@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>HomeKeep — care for what you own</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/src/core.js"></script>
+  <script defer src="/src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to your home inventory</a>
+  <header class="topbar"><a class="brand" href="#main" aria-label="HomeKeep home"><span class="brand-mark" aria-hidden="true">⌂</span><span>homekeep</span></a><div class="top-actions"><span class="privacy" id="storage-indicator"><span aria-hidden="true">●</span> Saved on this device</span><button class="button button-quiet" id="export-button" type="button">Export backup</button><button class="button button-quiet" id="import-button" type="button">Import backup</button><input id="import-file" type="file" accept="application/json,.json" hidden></div></header>
+  <main id="main" class="shell" tabindex="-1">
+    <div id="import-error" role="alert"></div>
+    <div id="recovery" hidden><span id="recovery-text"></span> <button type="button" class="button button-soft" id="undo-delete">Undo deletion</button></div>
+    <section class="intro"><div><p class="eyebrow">A little care goes a long way</p><h1>Your home, <em>well kept.</em></h1><p class="lede">Keep warranties close and maintenance from slipping through the cracks.</p></div><button class="button button-primary" id="add-item" type="button"><span aria-hidden="true">＋</span> Add an item</button></section>
+    <section class="summary" aria-label="Home overview"><div class="summary-card"><span class="summary-icon" aria-hidden="true">◷</span><div><strong id="due-count">0</strong><span>Tasks due soon</span></div></div><div class="summary-card"><span class="summary-icon" aria-hidden="true">!</span><div><strong id="overdue-count">0</strong><span>Overdue tasks</span></div></div><div class="summary-card"><span class="summary-icon" aria-hidden="true">◇</span><div><strong id="warranty-count">0</strong><span>Active warranties</span></div></div></section>
+    <section class="work-section"><div class="section-heading"><div><p class="eyebrow">Your care list</p><h2>Coming up</h2></div><span id="today-label" class="today-label"></span></div><div id="task-list" class="task-list"></div></section>
+    <section class="items-section"><div class="section-heading"><div><p class="eyebrow">The things you care for</p><h2>Your items <span id="item-count" class="count-pill">0</span></h2></div><label class="search-wrap"><span class="sr-only">Search items</span><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search your home…"></label></div><div id="items-grid" class="items-grid"></div></section>
+    <footer><span>Made for the small things that keep home running.</span><span id="storage-status">Your data stays in this browser.</span></footer>
+  </main>
+  <dialog id="item-dialog" aria-labelledby="item-dialog-title">
+    <form id="item-form" method="dialog" class="dialog-card">
+      <div class="dialog-head">
+        <div><p class="eyebrow">Your home inventory</p><h2 id="item-dialog-title">Add an item</h2></div>
+        <button type="button" class="icon-button" data-dismiss aria-label="Close item form">×</button>
+      </div>
+      <input type="hidden" name="id">
+      <label>Item name (required)<input name="name" required maxlength="100" placeholder="e.g. Kitchen fridge"></label>
+      <div class="form-row">
+        <label>Category<input name="category" maxlength="60" placeholder="Appliance"></label>
+        <label>Location<input name="location" maxlength="100" placeholder="Kitchen"></label>
+      </div>
+      <div class="form-row">
+        <label>Purchase date<input name="purchasedOn" type="date" max="9999-12-31"></label>
+        <label>Warranty ends<input name="warrantyUntil" type="date" max="9999-12-31"></label>
+      </div>
+      <label>Notes<textarea name="notes" rows="3" maxlength="1000" placeholder="Model, care details, or anything useful"></textarea></label>
+      <div role="alert" class="form-error"></div>
+      <div class="dialog-actions">
+        <button type="button" class="button button-quiet" data-dismiss>Cancel</button>
+        <button type="submit" class="button button-primary" id="save-item">Save item</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="task-dialog" aria-labelledby="task-dialog-title">
+    <form id="task-form" method="dialog" class="dialog-card">
+      <div class="dialog-head">
+        <div><p class="eyebrow">A recurring reminder</p><h2 id="task-dialog-title">Add maintenance</h2></div>
+        <button type="button" class="icon-button" data-dismiss aria-label="Close maintenance form">×</button>
+      </div>
+      <input type="hidden" name="itemId">
+      <input type="hidden" name="taskId">
+      <label>Task name (required)<input name="title" required maxlength="100" placeholder="e.g. Replace water filter"></label>
+      <div class="form-row">
+        <label>Repeat every (months)<input type="number" name="intervalMonths" min="1" max="120" step="1" value="12" required></label>
+        <label>Next due<input name="nextDue" type="date" max="9999-12-31" required></label>
+      </div>
+      <p class="form-note">Choose 1 to 120 months. Marking done advances the scheduled date and skips missed cycles.</p>
+      <div role="alert" class="form-error"></div>
+      <div class="dialog-actions">
+        <button type="button" class="button button-quiet" data-dismiss>Cancel</button>
+        <button type="submit" class="button button-primary">Save reminder</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
