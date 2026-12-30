@@ -41,6 +41,12 @@ This opens headless Chrome with a fresh profile inside the project. It checks ke
 
 Data is stored in this browser's `localStorage`; it does not sync between browsers or devices. HomeKeep has no account, telemetry, personal-data collection, or remote storage. The sample labels in tests are synthetic. Export a backup before clearing browser data. Importing replaces the current inventory, so export first if you may want to restore it.
 
+### Using a hosted copy
+
+Browser storage is scoped to the origin (scheme, host and port). A GitHub Pages copy would have separate storage from the local app. To move inventory between them, export a backup from one and import it into the other. Other sites served from the same origin can access the same storage, even under different repository paths.
+
+The app uses relative URLs so its assets can load under a repository path. GitHub Pages serves static files without running `server.js`. Its responses do not inherit the local server's Content-Security-Policy, X-Content-Type-Options or Cache-Control headers.
+
 ## Accessibility and support
 
 The app uses native dialogs, a skip link, visible focus styles, labeled fields and live messages. For a manual check, use Tab and Shift+Tab to navigate, Enter or Space on buttons, and Escape in a dialog. The [375-pixel layout preview](http://127.0.0.1:4173/test/viewport.html) displays overflow measurements and the focused control. It shares storage with the app. Use a separate browser profile with synthetic data for testing.

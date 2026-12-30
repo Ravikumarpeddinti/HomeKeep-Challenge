@@ -6,13 +6,13 @@ HomeKeep is a solo, local household inventory, warranty and recurring maintenanc
 
 | Stage | Work and evidence |
 | --- | --- |
-| Understand | The user identified missed maintenance and warranty dates. `AGENTS.md` records the local, synthetic-data and accessibility constraints. |
+| Understand | The user delegated problem selection to Codex. Codex chose the problem of forgotten household maintenance and warranty dates. `AGENTS.md` records the local, synthetic-data and accessibility constraints. |
 | Plan | Use browser storage, a small loopback server, a pure date and validation module, and Node's built-in test runner. See `package.json`, `server.js` and `src/core.js`. |
 | Build | `index.html`, `styles.css` and `src/app.js` implement inventory and reminder editing, warranty dates, search, due counts, completion, deletion and JSON backup/restore. |
 | Test | `test/core.test.js` covers dates and schema checks. `test/app.test.js` exercises app handlers using simulated browser objects. [The Chrome check](checks/browser.mjs) uses the actual page and the invalid files in `test/fixtures/`. |
 | Review | Corrected the no-reminders state, accidental submission on dismissal, recurring day drift, validation of optional fields, custom month intervals and stale storage handling. Added visible import errors, focus restoration, responsive form layout and undo for the most recent deletion. |
 | Document | `README.md` explains startup, reconnecting, data limits, recovery, and manual checks. `reports/homekeep/report.md` describes three defects and the available evidence. |
-| Ship | Runnable on loopback. Local Git was initialized previously. See the Git review below for the remaining release steps. Nothing was published, deployed or submitted. |
+| Ship | HomeKeep runs on loopback. The three local release commits are complete. Nothing was published, deployed or submitted. |
 | Automate | `.github/workflows/test.yml` configures Node 20 and `npm test` on push and pull request with read-only repository access. GitHub Actions has not run here. |
 
 ## Local verification by Codex on 2026-12-30
@@ -59,7 +59,7 @@ After the user restored the original Chrome window, Codex verified the local Hom
 
 Earlier staging and ownership errors blocked Git access. The user reported resolving repository ownership. Normal Git commands then succeeded with ownership checks enabled and the existing identity configured. Initial status showed no commits and only untracked files. Both ordinary and cached diffs were empty before staging. Codex reviewed the project files and staged each approved group separately. The unrelated report outside HomeKeep was excluded. No Git configuration or permissions were changed by Codex.
 
-The three approved scopes are recorded below. The application commit is `4d4e935`, the test and automation commit is `707f0fb`, and this evidence belongs to the documentation commit.
+The three initial commits on the publication branch use a GitHub no-reply email for authorship and committer metadata. Their file trees are unchanged. The application commit is `05731f5`, the test and automation commit is `a438451`, and the original documentation commit is `bc6f214`. The subsequent Pages preparation change updates this record.
 
 1. **Build the local HomeKeep tracker** — `index.html`, `styles.css`, `src/app.js`, `src/core.js`, `server.js`, `package.json`.
 2. **Test maintenance, backup and keyboard flows** — `test/`, `checks/` and `.github/workflows/test.yml`.
@@ -67,7 +67,11 @@ The three approved scopes are recorded below. The application commit is `4d4e935
 
 ## Codex capabilities and limits
 
-Codex used local source inspection, patches, Node's test runner, loopback HTTP checks, automated Chrome input and screenshot review. An earlier pass recorded `gpt-6.3-astra`. The resumed session identifies Codex as based on GPT-6. No more specific current model identifier or reasoning-effort setting was verified here. No work duration or one-month participation period is inferred.
+Codex used local source inspection, patches, Node's test runner, loopback HTTP checks, automated Chrome input and screenshot review. Earlier model identifiers and reasoning-effort settings are unverified. No work duration or one-month participation period is inferred.
+
+## Offline repository path check
+
+After the three local commits, Codex changed the stylesheet, both script URLs and the layout preview iframe to use relative paths. All 19 tests passed again with npm in offline mode. Node's URL parser resolved all three assets under both `/` and `/HomeKeep/`, including explicit `index.html` URLs. The files existed locally, the preview iframe resolved to the corresponding app directory and its inline script parsed successfully. The Chrome results above predate this change. This check did not render a hosted page or verify HTTP responses.
 
 ## Readiness
 
