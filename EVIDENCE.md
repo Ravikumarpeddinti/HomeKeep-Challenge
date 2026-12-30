@@ -12,8 +12,8 @@ HomeKeep is a solo, local household inventory, warranty and recurring maintenanc
 | Test | `test/core.test.js` covers dates and schema checks. `test/app.test.js` exercises app handlers using simulated browser objects. [The Chrome check](checks/browser.mjs) uses the actual page and the invalid files in `test/fixtures/`. |
 | Review | Corrected the no-reminders state, accidental submission on dismissal, recurring day drift, validation of optional fields, custom month intervals and stale storage handling. Added visible import errors, focus restoration, responsive form layout and undo for the most recent deletion. |
 | Document | `README.md` explains startup, reconnecting, data limits, recovery, and manual checks. `reports/homekeep/report.md` describes three defects and the available evidence. |
-| Ship | HomeKeep runs on loopback. The three local release commits are complete. Nothing was published, deployed or submitted. |
-| Automate | `.github/workflows/test.yml` configures Node 20 and `npm test` on push and pull request with read-only repository access. GitHub Actions has not run here. |
+| Ship | Codex pushed only `master` to the [public HomeKeep repository](https://github.com/Ravikumarpeddinti/HomeKeep-Challenge) and verified that remote and local `master` matched at [`5137470`](https://github.com/Ravikumarpeddinti/HomeKeep-Challenge/commit/5137470af52472397fa4c40765e06d9bf836bf32). |
+| Automate | The [Node tests workflow](.github/workflows/test.yml) runs `npm test` on Node 20 for pushes and pull requests with read-only repository access. An AI assistant acting on the participant's behalf saw the GitHub Actions run succeed. |
 
 ## Local verification by Codex on 2026-12-30
 
@@ -57,7 +57,7 @@ After the user restored the original Chrome window, Codex verified the local Hom
 
 ## Git review and local release
 
-Earlier staging and ownership errors blocked Git access. The user reported resolving repository ownership. Normal Git commands then succeeded with ownership checks enabled and the existing identity configured. Initial status showed no commits and only untracked files. Both ordinary and cached diffs were empty before staging. Codex reviewed the project files and staged each approved group separately. The unrelated report outside HomeKeep was excluded. No Git configuration or permissions were changed by Codex.
+Earlier staging and ownership errors blocked Git access. With the participant's approval, an AI assistant acting on their behalf changed the owner of the repository's `.git` folder. Normal Git commands then succeeded with ownership checks enabled and the existing identity configured. Initial status showed no commits and only untracked files. Both ordinary and cached diffs were empty before staging. Codex reviewed the project files and staged each approved group separately. The unrelated report outside HomeKeep was excluded. No Git configuration or permissions were changed by Codex.
 
 The three initial commits on the publication branch use a GitHub no-reply email for authorship and committer metadata. Their file trees are unchanged. The application commit is `05731f5`, the test and automation commit is `a438451`, and the original documentation commit is `bc6f214`. The subsequent Pages preparation change updates this record.
 
@@ -73,6 +73,8 @@ Codex used local source inspection, patches, Node's test runner, loopback HTTP c
 
 After the three local commits, Codex changed the stylesheet, both script URLs and the layout preview iframe to use relative paths. All 19 tests passed again with npm in offline mode. Node's URL parser resolved all three assets under both `/` and `/HomeKeep/`, including explicit `index.html` URLs. The files existed locally, the preview iframe resolved to the corresponding app directory and its inline script parsed successfully. The Chrome results above predate this change. This check did not render a hosted page or verify HTTP responses.
 
-## Readiness
+## Publication status
 
-The local release covers the supplied feature, privacy, testing, documentation and automation requirements. The browser checks, Node suite and syntax checks passed. Original-profile cleanup is verified. The workflow has not run on GitHub. External eligibility and submission rules were not checked. Nothing was published or submitted.
+The repository is public. The local browser checks, Node suite and syntax checks passed, and Codex verified cleanup in the original Chrome profile.
+
+**GitHub Pages** — An AI assistant acting on the participant's behalf verified that the Pages deploy job succeeded. The assistant opened [the live HomeKeep site](https://ravikumarpeddinti.github.io/HomeKeep-Challenge/), saw the styled page, selected **Add an item** and cancelled the dialog without saving.
